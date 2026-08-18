@@ -3,5 +3,4 @@
 .git/**
 **/*.vsix
 node_modules/**
-assets/palette.svg
-assets/banner.svg
+assets/*.svg

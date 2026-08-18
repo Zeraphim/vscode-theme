@@ -1,4 +1,4 @@
-![Zeraphim theme for VS Code](assets/banner.svg)
+![Zeraphim theme for VS Code](assets/banner.png)
 
 [![License](https://img.shields.io/github/license/Zeraphim/vscode-theme?colorA=0a0a0a&colorB=7fe9d6&style=for-the-badge)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Zeraphim/vscode-theme?colorA=0a0a0a&colorB=4dcab6&style=for-the-badge&logo=github)](https://github.com/Zeraphim/vscode-theme/stargazers)
