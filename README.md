@@ -132,13 +132,49 @@ To find the name of a UI element you want to recolor, see the
 
 ```sh
 npm install -g @vscode/vsce
-vsce package                 # builds zeraphim-theme-0.1.0.vsix
+vsce package                 # builds zeraphim-theme-<version>.vsix
 vsce publish                 # uploads to the Marketplace
 ```
 
 Publishing needs a [publisher](https://marketplace.visualstudio.com/manage) and a
 Personal Access Token from an Azure DevOps organization, with **Marketplace →
-Manage** scope, scoped to **All accessible organizations**.
+Manage** scope, scoped to **All accessible organizations**. Creating a new Azure
+DevOps organization now requires a linked Azure subscription — pay-as-you-go
+bills nothing at the free tier, but a payment method is required.
+
+> Global Azure DevOps PATs retire **1 December 2026**. After that, publishing
+> moves to Microsoft Entra ID via `vsce publish --azure-credential`.
+
+### Shipping an update
+
+The Marketplace refuses to overwrite a published version, so every update needs a
+version bump. Commit first — `vsce publish <bump>` runs `npm version` internally
+and refuses to run on a dirty tree.
+
+```sh
+git add -A
+git commit -m "feat: describe the change"
+git push
+
+vsce publish patch          # 0.1.1 -> 0.1.2, commits, tags, uploads
+git push --follow-tags
+```
+
+Use `minor` instead of `patch` for new theme variants or broad palette changes. To
+publish a version already set in `package.json`, run plain `vsce publish` — passing
+a bump would skip a number.
+
+If the PAT has expired since the last release, run `vsce login Zeraphim` first.
+
+Two things to know about what actually needs a republish:
+
+- **README text and images** are hot-linked from this repo's `HEAD` on GitHub, so
+  they refresh on `git push` alone — no version bump involved.
+- **The icon** is baked into the `.vsix`, so changing it *does* require a
+  republish. Allow a few minutes for the gallery CDN to catch up.
+
+Verify a release landed by checking the version at
+[the Marketplace listing](https://marketplace.visualstudio.com/items?itemName=Zeraphim.zeraphim-theme).
 
 ## Contributing
 
