@@ -1,0 +1,49 @@
+{
+  "name": "zeraphim-theme",
+  "displayName": "Zeraphim",
+  "description": "A turquoise-and-teal theme in light and dark, built from the Faceted Clarity design system behind jcdiamante.com. Full syntax, UI and semantic token coverage, with contrast-corrected shades so the light variant stays legible on paper-white.",
+  "version": "0.1.0",
+  "publisher": "Zeraphim",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "galleryBanner": {
+    "color": "#060a13",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "keywords": [
+    "theme",
+    "color-theme",
+    "dark",
+    "light",
+    "turquoise",
+    "teal"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Zeraphim/vscode-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Zeraphim/vscode-theme/issues"
+  },
+  "homepage": "https://jcdiamante.com",
+  "contributes": {
+    "themes": [
+      {
+        "label": "Zeraphim Dark",
+        "uiTheme": "vs-dark",
+        "path": "./themes/zeraphim-dark-color-theme.json"
+      },
+      {
+        "label": "Zeraphim Light",
+        "uiTheme": "vs",
+        "path": "./themes/zeraphim-light-color-theme.json"
+      }
+    ]
+  }
+}

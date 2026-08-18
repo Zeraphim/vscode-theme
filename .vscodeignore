@@ -1,0 +1,7 @@
+.vscode/**
+.gitignore
+.git/**
+**/*.vsix
+node_modules/**
+assets/palette.svg
+assets/banner.svg
